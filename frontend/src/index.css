@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #FFD60A;
+  --color-brand-dark: #E6C009;
+  --color-brand-light: #FFF3B0;
+  --color-dark: #0A0A0A;
+  --color-dark-2: #111111;
+  --color-dark-3: #1A1A1A;
+  --color-dark-4: #222222;
+  --color-dark-5: #2A2A2A;
+  --color-gray-1: #333333;
+  --color-gray-2: #555555;
+  --color-gray-3: #888888;
+  --color-gray-4: #AAAAAA;
+  --color-gray-5: #CCCCCC;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-brand: 0 0 24px rgba(255, 214, 10, 0.3);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-dark text-white font-sans m-0 p-0;
+    line-height: 1.6;
+  }
+
+  /* Light mode */
+  .light body, body.light {
+    @apply bg-white text-dark;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-dark-3; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-1 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand; }
+
+  ::selection { background: #FFD60A33; color: #FFD60A; }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-dark {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Brand gradient */
+  .gradient-brand {
+    background: linear-gradient(135deg, #FFD60A 0%, #FF8C00 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #FFD60A, #FF8C00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-brand text-dark font-semibold px-6 py-3 rounded-btn transition-all duration-200;
+    @apply hover:shadow-[0_0_24px_rgba(255,214,10,0.4)] hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply border border-brand/50 text-brand font-semibold px-6 py-3 rounded-btn transition-all duration-200;
+    @apply hover:bg-brand/10 hover:border-brand active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-gray-4 font-medium px-4 py-2 rounded-btn transition-all duration-200;
+    @apply hover:text-white hover:bg-white/5;
+  }
+
+  /* Input styles */
+  .input-field {
+    @apply w-full bg-dark-3 border border-white/10 text-white placeholder-gray-3 rounded-btn px-4 py-3;
+    @apply focus:outline-none focus:border-brand/60 focus:ring-2 focus:ring-brand/20 transition-all duration-200;
+  }
+
+  /* Card styles */
+  .card {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.45) 0%, rgba(15, 15, 15, 0.75) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover {
+    border-color: rgba(0, 186, 255, 0.3);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 186, 255, 0.08);
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-dark-4 rounded animate-pulse;
+    background: linear-gradient(90deg, #1A1A1A 25%, #222 50%, #1A1A1A 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  /* Hide scrollbar but allow scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
+
+/* Page transition */
+.page-enter { opacity: 0; transform: translateY(8px); }
+.page-enter-active { opacity: 1; transform: translateY(0); transition: all 0.3s ease; }
+
+/* Premium design system updates */
+.shadow-brand {
+  box-shadow: 0 0 20px rgba(0, 186, 255, 0.15), 0 0 40px rgba(134, 59, 255, 0.1);
+}
+.shadow-brand:hover {
+  box-shadow: 0 0 25px rgba(0, 186, 255, 0.3), 0 0 50px rgba(134, 59, 255, 0.2);
+}
+
+/* Glassmorphism styling */
+.glass-premium {
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover scales for cards */
+.hover-scale-premium {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-scale-premium:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(0, 186, 255, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 186, 255, 0.1);
+}
+
+/* Style default browser up/down spin buttons on number inputs to match dark theme */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  filter: invert(1) brightness(0.9);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+input[type=number]::-webkit-inner-spin-button:hover,
+input[type=number]::-webkit-outer-spin-button:hover {
+  opacity: 1;
+}
+

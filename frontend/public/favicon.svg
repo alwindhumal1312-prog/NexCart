@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <!-- Glowing Blue/Cyan Gradient for Cart/N -->
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00BAFF" />
+      <stop offset="100%" stop-color="#0072FF" />
+    </linearGradient>
+    <!-- Glowing Gold/Orange Gradient for Infinity & Bolt -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE359" />
+      <stop offset="50%" stop-color="#FFD60A" />
+      <stop offset="100%" stop-color="#FF8C00" />
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFD60A" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Stylized Golden Infinity Symbol -->
+  <path d="M50 25 C41 16 33 16 33 25 C33 34 41 34 50 25 C59 16 67 16 67 25 C67 34 59 34 50 25 Z" 
+        stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- 2. Stylized Blue N / Shopping Cart Track -->
+  <path d="M36 70 C36 70 34 40 38 40 C42 40 50 60 58 60 C66 60 66 40 69 40 C71 40 74 36 76 36" 
+        stroke="url(#blueGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  
+  <circle cx="36" cy="70" r="3" fill="#00BAFF" stroke="#0A0A0A" stroke-width="1" />
+  <circle cx="76" cy="36" r="2.5" fill="#0072FF" />
+
+  <!-- Integrated Shopping Cart Basket Grid -->
+  <polygon points="53,43 71,43 68,56 57,56" stroke="url(#goldGrad)" stroke-width="1.2" fill="none" />
+  <path d="M54 48 L70 48 M55 52 L69 52 M58 43 L60 56 M63 43 L64 56" 
+        stroke="rgba(255, 255, 255, 0.45)" stroke-width="0.9" stroke-linecap="round" />
+
+  <!-- Cart Wheels -->
+  <circle cx="43" cy="64" r="3" fill="#FF8C00" />
+  <circle cx="43" cy="64" r="1.2" fill="#FFFFFF" />
+  <circle cx="61" cy="64" r="3" fill="#FF8C00" />
+  <circle cx="61" cy="64" r="1.2" fill="#FFFFFF" />
+
+  <!-- 3. Central Orange Lightning Bolt -->
+  <path d="M48 54 L52 48 L50 48 L53 42 L49 42 L51 37 L47 45 L49 45 Z" 
+        fill="url(#boltGrad)" filter="drop-shadow(0px 1px 2px rgba(255, 214, 10, 0.6))" />
+</svg>
